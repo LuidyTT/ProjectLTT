@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTeles Atelier Session</title>
+    <meta name="description" content="Reserve your TTeles Automotive Atelier session.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../Css/style.Agendamento.css">
+</head>
+<body>
+    <header class="site-header" id="topo">
+        <div class="container nav-wrap">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">TT</span>
+                <span>TTELES</span>
+            </a>
+            <nav class="menu">
+                <a href="index.html">Home</a>
+                <a href="collection.html">Collections</a>
+                <a href="collection.html#garagem">Performance</a>
+                <a href="agendamento.html" class="active">Atelier</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="eyebrow">TTELES ATELIER</p>
+            <h1>Book a Signature Session</h1>
+            <p>Defina seu pacote, data e briefing tecnico para atendimento exclusivo.</p>
+        </div>
+    </section>
+
+    <section class="agendamento">
+        <div class="container">
+            <div class="agendamento-content">
+                <aside class="agendamento-info">
+                    <h3>Session Notes</h3>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Operating Window</h4>
+                        <p>Mon - Fri: 09:00 to 20:00</p>
+                        <p>Sat: 09:00 to 17:00</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-shield"></i>
+                        <h4>Confidentiality</h4>
+                        <p>Every build brief and material specification is handled under private protocol.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Atelier Hub</h4>
+                        <p>Via Borgonuovo 21, Milano</p>
+                    </div>
+                </aside>
+
+                <div class="agendamento-form">
+                    <form class="form-agendamento" id="formAgendamento">
+                        <div class="form-step active" id="step1">
+                            <h3 class="step-title">Select Program</h3>
+                            <div class="service-options">
+                                <div class="service-option">
+                                    <input type="radio" id="signature-series" name="servico" value="Signature Series" data-price="9500">
+                                    <label for="signature-series">
+                                        <h4>Signature Series</h4>
+                                        <p>Design language and material package</p>
+                                        <span class="price">R$ 9.500</span>
+                                    </label>
+                                </div>
+
+                                <div class="service-option">
+                                    <input type="radio" id="blackline-edition" name="servico" value="Blackline Edition" data-price="7800">
+                                    <label for="blackline-edition">
+                                        <h4>Blackline Edition</h4>
+                                        <p>Dynamic setup and visual balance</p>
+                                        <span class="price">R$ 7.800</span>
+                                    </label>
+                                </div>
+
+                                <div class="service-option">
+                                    <input type="radio" id="aero-calibration" name="servico" value="Aero Calibration" data-price="5400">
+                                    <label for="aero-calibration">
+                                        <h4>Aero Calibration</h4>
+                                        <p>Aero refinement and flow precision</p>
+                                        <span class="price">R$ 5.400</span>
+                                    </label>
+                                </div>
+
+                                <div class="service-option">
+                                    <input type="radio" id="interior-bespoke" name="servico" value="Interior Bespoke" data-price="12900">
+                                    <label for="interior-bespoke">
+                                        <h4>Interior Bespoke</h4>
+                                        <p>Handcrafted cockpit materials</p>
+                                        <span class="price">R$ 12.900</span>
+                                    </label>
+                                </div>
+
+                                <div class="service-option">
+                                    <input type="radio" id="night-delivery" name="servico" value="Night Delivery Ceremony" data-price="3200">
+                                    <label for="night-delivery">
+                                        <h4>Night Delivery Ceremony</h4>
+                                        <p>Cinematic handover presentation</p>
+                                        <span class="price">R$ 3.200</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary next-step" data-next="2">Next</button>
+                        </div>
+
+                        <div class="form-step" id="step2">
+                            <h3 class="step-title">Date and Time</h3>
+                            <div class="datetime-selection">
+                                <div class="form-group">
+                                    <label for="data">Date</label>
+                                    <input type="date" id="data" class="form-input" required min="">
+                                </div>
+                                <div class="form-group">
+                                    <label for="horario">Time</label>
+                                    <select id="horario" class="form-input" required>
+                                        <option value="">Select time</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="step-buttons">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="1">Back</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="3">Next</button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step3">
+                            <h3 class="step-title">Client Brief</h3>
+                            <div class="form-group">
+                                <input type="text" id="clienteNome" placeholder="Full name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="clienteTelefone" placeholder="Phone" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="clienteEmail" placeholder="E-mail" class="form-input" required>
+                            </div>
+                            <div class="step-buttons">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="2">Back</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="4">Next</button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step4">
+                            <h3 class="step-title">Confirmation</h3>
+                            <div class="resumo-agendamento">
+                                <div class="resumo-item"><strong>Program</strong><span id="resumo-servico"></span></div>
+                                <div class="resumo-item"><strong>Date</strong><span id="resumo-data"></span></div>
+                                <div class="resumo-item"><strong>Time</strong><span id="resumo-horario"></span></div>
+                                <div class="resumo-item"><strong>Value</strong><span id="resumo-valor"></span></div>
+                                <div class="resumo-item"><strong>Name</strong><span id="resumo-nome"></span></div>
+                                <div class="resumo-item"><strong>Phone</strong><span id="resumo-telefone"></span></div>
+                            </div>
+                            <div class="step-buttons">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="3">Back</button>
+                                <button type="submit" class="btn btn-primary">Confirm Session</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <p>TTELES AUTOMOTIVE ATELIER</p>
+            <small>2026. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script src="../Js/agendamento.js"></script>
+</body>
+</html>
+
+

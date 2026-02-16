@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTeles Collection Garage</title>
+    <meta name="description" content="Garagem virtual TTeles para catalogar carros e aeronaves.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Css/style.Servicos.css">
+</head>
+<body>
+    <header class="site-header" id="topo">
+        <div class="container nav-wrap">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">TT</span>
+                <span>TTELES</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="menu">
+                <a href="index.html">Home</a>
+                <a href="collection.html" class="active">Collection</a>
+                <a href="collection.html#garagem">Garagem</a>
+                <a href="agendamento.html">Atelier</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="garage" id="garagem">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Garagem Virtual</p>
+                    <h1>Collection Garage</h1>
+                </div>
+
+                <div class="garage-toolbar">
+                    <button type="button" id="openGarageModalBtn" class="btn btn-primary">Adicionar Veiculo</button>
+                </div>
+                <p class="garage-empty">Dica: arraste os cards para organizar sua garagem na ordem que preferir.</p>
+
+                <div class="garage-total">
+                    <span>Valor total da garagem</span>
+                    <strong id="garageTotalValue">R$ 0,00</strong>
+                </div>
+
+                <div class="garage-filters" aria-label="Filtro da garagem">
+                    <button class="garage-filter-btn active" data-garage-filter="all">Todos</button>
+                    <button class="garage-filter-btn" data-garage-filter="suv">SUV</button>
+                    <button class="garage-filter-btn" data-garage-filter="motorbike">Motorbike</button>
+                    <button class="garage-filter-btn" data-garage-filter="supersport">Supersport</button>
+                    <button class="garage-filter-btn" data-garage-filter="hypersport">Hypersport</button>
+                    <button class="garage-filter-btn" data-garage-filter="sedan">Sedan</button>
+                    <button class="garage-filter-btn" data-garage-filter="coupe">Coupe</button>
+                    <button class="garage-filter-btn" data-garage-filter="gran-turismo">Gran Turismo</button>
+                    <button class="garage-filter-btn" data-garage-filter="shooting-brake">Shooting Brake</button>
+                    <button class="garage-filter-btn" data-garage-filter="aviao">Aviao</button>
+                    <button class="garage-filter-btn" data-garage-filter="helicoptero">Helicoptero</button>
+                    <button class="garage-filter-btn" data-garage-filter="jato">Jato</button>
+                    <button class="garage-filter-btn" data-garage-filter="outro">Outro</button>
+                </div>
+
+                <div id="garageGrid" class="garage-grid"></div>
+                <p id="garageEmpty" class="garage-empty">Sua garagem ainda esta vazia. Adicione o primeiro veiculo.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="garageModal" class="garage-modal" aria-hidden="true">
+        <div class="garage-modal-panel" role="dialog" aria-modal="true" aria-labelledby="garageModalTitle">
+            <div class="garage-modal-head">
+                <h2 id="garageModalTitle">Adicionar Veiculo</h2>
+                <button type="button" id="closeGarageModalBtn" class="modal-close" aria-label="Fechar">x</button>
+            </div>
+
+            <form id="garageForm" class="garage-form">
+                <input type="hidden" name="editId" id="garageEditId">
+
+                <div class="form-row">
+                    <label>Modelo
+                        <input type="text" name="modelo" required placeholder="Ex: Ferrari SF90 XX">
+                    </label>
+                    <label>Marca
+                        <input type="text" name="marca" required placeholder="Ex: Ferrari">
+                    </label>
+                    <label>Ano
+                        <input type="number" name="ano" min="1900" max="2099" placeholder="Ex: 2026">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>Categoria
+                        <select name="categoria" required>
+                            <option value="suv">SUV</option>
+                            <option value="motorbike">Motorbike</option>
+                            <option value="supersport">Supersport</option>
+                            <option value="hypersport">Hypersport</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="coupe">Coupe</option>
+                            <option value="gran-turismo">Gran Turismo</option>
+                            <option value="shooting-brake">Shooting Brake</option>
+                            <option value="aviao">Aviao</option>
+                            <option value="helicoptero">Helicoptero</option>
+                            <option value="jato">Jato</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </label>
+                    <label>Motorizacao
+                        <input type="text" name="motorizacao" placeholder="Ex: V8 4.0 biturbo">
+                    </label>
+                    <label>Potencia
+                        <input type="text" name="potencia" placeholder="Ex: 1030 cv">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>0-100 km/h
+                        <input type="text" name="zeroCem" placeholder="Ex: 2.3 s">
+                    </label>
+                    <label>Velocidade Maxima
+                        <input type="text" name="velocidadeMax" placeholder="Ex: 340 km/h">
+                    </label>
+                    <label>Preco
+                        <input type="text" name="preco" placeholder="Ex: R$ 5.900.000">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>URL da Imagem
+                        <input type="url" name="imageUrl" required placeholder="https://...">
+                    </label>
+                    <label>Link de Referencia (a imagem vai abrir este link)
+                        <input type="url" name="referenceUrl" placeholder="https://...">
+                    </label>
+                </div>
+
+                <div class="garage-actions">
+                    <button type="submit" id="garageSubmitBtn" class="btn btn-primary">Salvar Veiculo</button>
+                    <button type="button" id="garageCancelEditBtn" class="btn btn-outline" hidden>Cancelar Edicao</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <p>TTELES AUTOMOTIVE ATELIER</p>
+            <small>2026. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script src="../Js/servicos.js"></script>
+</body>
+</html>
+
